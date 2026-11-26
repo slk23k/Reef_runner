@@ -51,7 +51,7 @@
 
     <!-- Индикатор паузы (если игру поставил на паузу сам YouTube) -->
     <div id="pauseOverlay" class="ui-overlay" style="display: none; z-index: 40;">
-      <h2 class="screen-title" data-i18n="pausedTitle">Пауза</h2>
+      <h2 class="screen-title" data-i18n="pausedTitle">Paused</h2>
     </div>
 
     <div id="hudBoosts" class="hud-boosts" style="display: none;">
@@ -67,7 +67,7 @@
     <div id="startScreen" class="ui-overlay">
       <div class="lang-switcher">
         <button class="lang-btn" id="lang-ru" onclick="window.setLanguage('ru')">RU</button>
-        <button class="lang-btn" id="lang-en" onclick="window.setLanguage('en')">EN</button>
+        <button class="lang-btn active" id="lang-en" onclick="window.setLanguage('en')">EN</button>
         <button class="lang-btn" id="lang-es" onclick="window.setLanguage('es')">ES</button>
       </div>
 
@@ -105,106 +105,106 @@
 
       <div class="stats-row">
         <div class="coin-badge">
-          <span data-i18n="coinsBank">Монеты:</span>&nbsp;<b id="totalCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
+          <span data-i18n="coinsBank">Coins:</span>&nbsp;<b id="totalCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
         </div>
         <div class="coin-badge">
-          🏆 <span data-i18n="bestScoreLabel">Рекорд:</span>&nbsp;<b id="highScoreText" style="color: #48dbfb;">0</b>
+          🏆 <span data-i18n="bestScoreLabel">Best:</span>&nbsp;<b id="highScoreText" style="color: #48dbfb;">0</b>
         </div>
       </div>
 
       <div style="display: flex; flex-direction: column; width: 220px;">
-        <button class="btn" data-i18n="playBtn" onclick="window.startGame()">▶ ИГРАТЬ</button>
-        <button class="btn btn-secondary" data-i18n="shopBtn" onclick="window.openShop()">🛒 МАГАЗИН</button>
+        <button class="btn" data-i18n="playBtn" onclick="window.startGame()">▶ PLAY</button>
+        <button class="btn btn-secondary" data-i18n="shopBtn" onclick="window.openShop()">🛒 SHOP</button>
       </div>
     </div>
 
     <!-- Магазин -->
     <div id="shopScreen" class="ui-overlay" style="display: none;">
-      <h2 class="screen-title" data-i18n="shopTitle">Магазин Рифа</h2>
+      <h2 class="screen-title" data-i18n="shopTitle">Reef Shop</h2>
       <div class="coin-badge" style="margin-bottom: 12px; padding: 5px 16px;">
-        <span data-i18n="balance">Баланс:</span>&nbsp;<b id="shopCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
+        <span data-i18n="balance">Balance:</span>&nbsp;<b id="shopCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
       </div>
       
       <div class="shop-box">
         <div class="shop-item shop-item-ad">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemFreeCoinsTitle">🎬 Сундук за рекламу (+100)</div>
-            <div class="shop-item-desc" data-i18n="itemFreeCoinsDesc">Посмотри ролик и получи 100 монет</div>
+            <div class="shop-item-title" data-i18n="itemFreeCoinsTitle">🎬 Free Chest (+100 Coins)</div>
+            <div class="shop-item-desc" data-i18n="itemFreeCoinsDesc">Watch a short ad for 100 coins</div>
           </div>
           <button class="btn btn-buy btn-ad" onclick="window.watchAdForCoins()">+100 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemHpTitle">❤️ Макс. Здоровье (+1 HP)</div>
-            <div class="shop-item-desc" data-i18n="itemHpDesc">Увеличивает запас до 4 сердец</div>
+            <div class="shop-item-title" data-i18n="itemHpTitle">❤️ Max Health (+1 HP)</div>
+            <div class="shop-item-desc" data-i18n="itemHpDesc">Upgrades max capacity to 4 hearts</div>
           </div>
           <button class="btn btn-buy" onclick="window.buyUpgrade('maxHp', 200)">200 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemBlueTitle">💎 Скин: Лазурный Неон</div>
-            <div class="shop-item-desc" data-i18n="itemBlueDesc">Яркий тропический окрас</div>
+            <div class="shop-item-title" data-i18n="itemBlueTitle">💎 Skin: Azure Neon</div>
+            <div class="shop-item-desc" data-i18n="itemBlueDesc">Vibrant tropical reef colors</div>
           </div>
           <button class="btn btn-buy" onclick="window.buySkin('blue', 100)">100 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemGoldTitle">👑 Скин: Золотой Император</div>
-            <div class="shop-item-desc" data-i18n="itemGoldDesc">Сияющий легендарный окрас</div>
+            <div class="shop-item-title" data-i18n="itemGoldTitle">👑 Skin: Golden Emperor</div>
+            <div class="shop-item-desc" data-i18n="itemGoldDesc">Shining legendary scales</div>
           </div>
           <button class="btn btn-buy" onclick="window.buySkin('gold', 300)">300 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemUnfreezeTitle">⚡ Анти-Шок</div>
-            <div class="shop-item-desc" data-i18n="itemUnfreezeDesc">Мгновенно снимает разряд и качку</div>
+            <div class="shop-item-title" data-i18n="itemUnfreezeTitle">⚡ Anti-Shock</div>
+            <div class="shop-item-desc" data-i18n="itemUnfreezeDesc">Instantly clears stun & wobble</div>
           </div>
           <button class="btn btn-buy" onclick="window.buyItem('unfreeze', 50)">50 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemCleanTitle">🧼 Чистая Вода</div>
-            <div class="shop-item-desc" data-i18n="itemCleanDesc">Смывает кляксы чернил спрута</div>
+            <div class="shop-item-title" data-i18n="itemCleanTitle">🧼 Clear Water</div>
+            <div class="shop-item-desc" data-i18n="itemCleanDesc">Washes away octopus ink splats</div>
           </div>
           <button class="btn btn-buy" onclick="window.buyItem('cleanInk', 50)">50 <span class="spinning-coin"></span></button>
         </div>
         <div class="shop-item">
           <div class="shop-item-info">
-            <div class="shop-item-title" data-i18n="itemBoostTitle">🚀 Быстрый Старт (+150)</div>
-            <div class="shop-item-desc" data-i18n="itemBoostDesc">Начни заплыв сразу со 150 очками</div>
+            <div class="shop-item-title" data-i18n="itemBoostTitle">🚀 Head Start (+150)</div>
+            <div class="shop-item-desc" data-i18n="itemBoostDesc">Start your run with 150 points</div>
           </div>
           <button class="btn btn-buy" onclick="window.buyItem('boostScore', 80)">80 <span class="spinning-coin"></span></button>
         </div>
       </div>
-      <button class="btn btn-secondary" style="padding: 10px 24px; font-size: 15px;" data-i18n="backMenuBtn" onclick="window.closeShop()">🏠 НАЗАД В МЕНЮ</button>
+      <button class="btn btn-secondary" style="padding: 10px 24px; font-size: 15px;" data-i18n="backMenuBtn" onclick="window.closeShop()">🏠 BACK TO MENU</button>
     </div>
 
     <!-- Окно продолжения -->
     <div id="continueScreen" class="ui-overlay" style="display: none;">
-      <h2 class="screen-title" style="color: #ffd166; font-size: 32px;" data-i18n="continueTitle">Продолжить заплыв?</h2>
-      <p style="color: #bfe6ff; font-size: 14px; margin: 0 0 14px 0; text-align: center;" data-i18n="continueDesc">Восстанови 1 ❤️ и получи защитный щит!</p>
+      <h2 class="screen-title" style="color: #ffd166; font-size: 32px;" data-i18n="continueTitle">Continue Run?</h2>
+      <p style="color: #bfe6ff; font-size: 14px; margin: 0 0 14px 0; text-align: center;" data-i18n="continueDesc">Restore 1 ❤️ and get an invincibility shield!</p>
       <div class="coin-badge" style="margin-bottom: 16px;">
-        <span data-i18n="availableCoins">Доступно:</span>&nbsp;<b id="continueCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
+        <span data-i18n="availableCoins">Available coins:</span>&nbsp;<b id="continueCoinsText" style="color: #ffd166;">0</b><span class="spinning-coin"></span>
       </div>
       <div style="display: flex; flex-direction: column; width: 250px;">
         <button class="btn btn-ad" onclick="window.continueWithAd()">
-          <span data-i18n="continueAdBtn">🎬 ЗА РЕКЛАМУ (БЕСПЛАТНО)</span>
+          <span data-i18n="continueAdBtn">🎬 WATCH AD (FREE)</span>
         </button>
         <button class="btn" onclick="window.confirmContinue()">
-          <span data-i18n="continueYesBtn">▶ ЗА МОНЕТЫ (150)</span> <span class="spinning-coin"></span>
+          <span data-i18n="continueYesBtn">▶ PAY COINS (150)</span> <span class="spinning-coin"></span>
         </button>
-        <button class="btn btn-secondary" data-i18n="continueNoBtn" onclick="window.declineContinue()">✖ ЗАВЕРШИТЬ</button>
+        <button class="btn btn-secondary" data-i18n="continueNoBtn" onclick="window.declineContinue()">✖ GIVE UP</button>
       </div>
     </div>
 
     <!-- Экран окончания игры -->
     <div id="gameOverScreen" class="ui-overlay" style="display: none;">
-      <h2 class="screen-title" style="color: #ff6b6b; font-size: 34px;" data-i18n="gameOverTitle">Заплыв окончен!</h2>
-      <div class="coin-badge" style="margin-bottom: 10px;" id="finalScore">Счет: 0 | Монеты: +0</div>
-      <div class="coin-badge" style="margin-bottom: 22px;" id="finalHighScore">🏆 Рекорд: 0</div>
+      <h2 class="screen-title" style="color: #ff6b6b; font-size: 34px;" data-i18n="gameOverTitle">Run Over!</h2>
+      <div class="coin-badge" style="margin-bottom: 10px;" id="finalScore">Score: 0 | Coins: +0</div>
+      <div class="coin-badge" style="margin-bottom: 22px;" id="finalHighScore">🏆 Best: 0</div>
       <div style="display: flex; flex-direction: column; width: 220px;">
-        <button class="btn" data-i18n="playAgainBtn" onclick="window.restartGameWithAd()">🔄 ЕЩЕ РАЗ</button>
-        <button class="btn btn-secondary" data-i18n="toMenuBtn" onclick="window.backToMenu()">🏠 В МЕНЮ</button>
+        <button class="btn" data-i18n="playAgainBtn" onclick="window.restartGameWithAd()">🔄 PLAY AGAIN</button>
+        <button class="btn btn-secondary" data-i18n="toMenuBtn" onclick="window.backToMenu()">🏠 MAIN MENU</button>
       </div>
     </div>
   </div>
