@@ -379,13 +379,6 @@ const I18N = {
 
 let currentLang = 'en';
 
-function normalizeLangCode(raw) {
-  const code = (raw || 'en').toLowerCase();
-  if (code.startsWith('ru') || code.startsWith('uk') || code.startsWith('be') || code.startsWith('kk')) return 'ru';
-  if (code.startsWith('es')) return 'es';
-  return 'en';
-}
-
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
 }
@@ -416,21 +409,17 @@ window.setLanguage = function(lang) {
   if (typeof isPlaying !== 'undefined' && !isPlaying) drawMenuBackground();
 };
 
-// Мгновенно выставляем язык браузера еще до полной загрузки облака, чтобы стартовый экран сразу был на языке игрока
+// По умолчанию всегда английский (если игрок ранее вручную не выбрал другой язык)
 (() => {
-  let fastLang = null;
-  try { fastLang = localStorage.getItem('reefRunnerLang'); } catch (e) {}
-  if (!fastLang) {
-    fastLang = normalizeLangCode(navigator.language || navigator.userLanguage);
-  }
-  if (I18N[fastLang]) {
-    currentLang = fastLang;
-    document.documentElement.lang = fastLang;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      el.innerText = t(key);
-    });
-  }
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('reefRunnerLang'); } catch (e) {}
+  const initialLang = (savedLang && I18N[savedLang]) ? savedLang : 'en';
+  currentLang = initialLang;
+  document.documentElement.lang = initialLang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    el.innerText = t(key);
+  });
 })();
 
 let toastTimeout = null;
@@ -2592,19 +2581,10 @@ window.addEventListener('DOMContentLoaded', async () => {
   // 3. Загружаем облачные сохранения игрока
   await ytLoadCloudData();
 
-  // 4. Определяем язык (приоритет: сохраненный -> системный язык YouTube -> язык браузера)
-  let initialLang = null;
-  try { initialLang = localStorage.getItem('reefRunnerLang'); } catch (e) {}
-  if (!initialLang && isYTEnv() && ytgame.system && ytgame.system.getLanguage) {
-    try {
-      const ytLang = await ytgame.system.getLanguage();
-      if (ytLang) initialLang = normalizeLangCode(ytLang);
-    } catch (e) {}
-  }
-  if (!initialLang) {
-    initialLang = normalizeLangCode(navigator.language || navigator.userLanguage);
-  }
-  window.setLanguage(initialLang);
+  // 4. Язык по умолчанию: английский (или тот, который игрок вручную выбрал ранее)
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('reefRunnerLang'); } catch (e) {}
+  window.setLanguage((savedLang && I18N[savedLang]) ? savedLang : 'en');
 
   // 5. Обновляем интерфейс и сообщаем YouTube Playables, что игра полностью готова к взаимодействию
   const tCoins = document.getElementById('totalCoinsText');
